@@ -1,5 +1,5 @@
 import streamlit as st
-from datetime import date, timedelta
+from datetime import date
 import plazos
 import festivos
 
@@ -119,8 +119,7 @@ if st.button("Calcular Vencimiento", use_container_width=True, type="primary"):
             if tipo_dia == "Hábiles":
                 vencimiento, logs = plazos.sumar_dias_habiles(fecha_inicio, duracion, festivos_set, config)
             else:
-                vencimiento = fecha_inicio + timedelta(days=duracion)
-                logs = [f"Cómputo por días naturales: {duracion} días."]
+                vencimiento, logs = plazos.sumar_dias_naturales(fecha_inicio, duracion, festivos_set, config)
         else:
             vencimiento, logs = plazos.sumar_meses(fecha_inicio, duracion, festivos_set, config)
 

@@ -103,6 +103,17 @@ def sumar_dias_habiles(inicio: date, duracion: int, festivos: Set[date], config:
             
     return fecha_cursor, detalle
 
+def sumar_dias_naturales(inicio: date, duracion: int, festivos: Set[date], config: Dict) -> Tuple[date, List[str]]:
+    """Cuenta todos los días; si el último es inhábil, prorroga al primer día hábil siguiente."""
+    vencimiento = inicio + timedelta(days=duracion)
+    detalle = [f"Suma de {duracion} días naturales desde {inicio} → {vencimiento}"]
+    if duracion <= 0:
+        return vencimiento, detalle
+    while not es_dia_habil(vencimiento, festivos, config):
+        vencimiento += timedelta(days=1)
+        detalle.append(f"Prorrogado por vencimiento en día inhábil a: {vencimiento}")
+    return vencimiento, detalle
+
 # =============================================================================
 #  CÁLCULO POR MESES (Regla especial Swift)
 # =============================================================================

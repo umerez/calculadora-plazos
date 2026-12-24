@@ -35,9 +35,23 @@ CASOS = [
     ("Bilbao 2026: el 21/08 ya no es festivo: 1 día desde 20/08 → 21/08", 'bilbao', 'administrativo', date(2026, 8, 20), 1, None, date(2026, 8, 21)),
 ]
 
+CASOS_NATURALES = [
+    # (descripción, lugar, modo, inicio, días naturales, esperado)
+    ("Naturales: 10 días desde 14/12/2026 vencen el jueves 24/12, hábil administrativo", 'bilbao', 'administrativo', date(2026, 12, 14), 10, date(2026, 12, 24)),
+    ("Naturales: 10 días desde 10/12/2026 vencen en domingo → lunes 21/12", 'bilbao', 'administrativo', date(2026, 12, 10), 10, date(2026, 12, 21)),
+    ("Naturales: 10 días desde 15/12/2026 vencen el 25/12, festivo y viernes → lunes 28/12", 'bilbao', 'administrativo', date(2026, 12, 15), 10, date(2026, 12, 28)),
+    ("Naturales: el mismo plazo en contencioso, con Navidad inhábil → 7/01/2027", 'bilbao', 'contencioso', date(2026, 12, 15), 10, date(2027, 1, 7)),
+    ("Naturales: 10 días desde 27/07/2026 vencen en agosto inhábil → 1/09", 'bilbao', 'contencioso', date(2026, 7, 27), 10, date(2026, 9, 1)),
+]
+
 
 def main():
     fallos = 0
+    for desc, lugar_id, modo, inicio, dias, esperado in CASOS_NATURALES:
+        venc, _ = plazos.sumar_dias_naturales(inicio, dias, festivos.fechas(lugar_id), plazos.MODOS_CALCULO[modo])
+        ok = venc == esperado
+        fallos += 0 if ok else 1
+        print(f"{'✅' if ok else '❌'} {desc}\n     → {venc}{'' if ok else f'  (esperado {esperado})'}")
     for desc, lugar_id, modo, inicio, dias, meses, esperado in CASOS:
         fest = festivos.fechas(lugar_id)
         cfg = plazos.MODOS_CALCULO[modo]

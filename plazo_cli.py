@@ -14,6 +14,9 @@ Ejemplos:
   plazo_cli.py --inicio 2026-07-15 --duracion 2 --unidad meses --tipo habil --agosto-interposicion --navidad-inhabil --sede Getxo
   plazo_cli.py --inicio 2026-10-03 --duracion 20 --unidad dias --tipo natural
 
+Todo plazo que vence en día inhábil se prorroga al primer día hábil siguiente, también en días
+naturales y en meses. En meses, --tipo se acepta pero no cambia el resultado.
+
 Opciones de inhabilidad (como antes):
   --agosto-inhabil         agosto inhábil (plazos procesales, art. 128.1 LJCA / 183 LOPJ)
   --navidad-inhabil        24/12–06/01 inhábiles (art. 183 LOPJ)
@@ -22,9 +25,8 @@ Opciones de inhabilidad (como antes):
   --festivos RUTA          se acepta y se IGNORA (compatibilidad con los Atajos antiguos); los festivos salen de la sede
 """
 import argparse
-import calendar
 import sys
-from datetime import date, datetime, timedelta
+from datetime import datetime
 
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -32,13 +34,6 @@ import festivos  # noqa: E402
 import plazos    # noqa: E402
 
 DIAS_SEMANA = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
-
-
-def sumar_meses_naturales(inicio: date, meses: int) -> date:
-    """Mismo número de día en el mes de vencimiento; si no existe, el último día del mes. Sin prórroga."""
-    m = inicio.month - 1 + meses
-    anio, mes = inicio.year + m // 12, m % 12 + 1
-    return date(anio, mes, min(inicio.day, calendar.monthrange(anio, mes)[1]))
 
 
 def main() -> None:
@@ -78,18 +73,14 @@ def main() -> None:
 
     if a.unidad == "dias":
         if a.tipo == "natural":
-            venc = inicio + timedelta(days=a.duracion)
-            detalle.append(f"Suma de {a.duracion} días naturales desde {inicio.isoformat()} → {venc.isoformat()}")
+            venc, log = plazos.sumar_dias_naturales(inicio, a.duracion, fest, config)
         else:
             venc, log = plazos.sumar_dias_habiles(inicio, a.duracion, fest, config)
-            detalle += log
+        detalle += log
     else:
-        if a.tipo == "natural":
-            venc = sumar_meses_naturales(inicio, a.duracion)
-            detalle.append(f"Suma de {a.duracion} meses naturales desde {inicio.isoformat()} → {venc.isoformat()} (sin prórroga)")
-        else:
-            venc, log = plazos.sumar_meses(inicio, a.duracion, fest, config)
-            detalle += log
+        # En meses, --tipo no cambia el cómputo: siempre se prorroga si el último día es inhábil
+        venc, log = plazos.sumar_meses(inicio, a.duracion, fest, config)
+        detalle += log
 
     # Cobertura: capas sin festivos en los años del cómputo
     anios = festivos.anios_cubiertos(lugar["id"])

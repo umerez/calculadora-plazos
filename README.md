@@ -89,7 +89,7 @@ cargan desde el BOPV (comunes), BOB/BOG/BOTHA (locales) y Open Data Euskadi.
 
 * **Fecha de Inicio:** Fecha de la notificación o publicación.
 * **Unidad del Plazo:** Elige **Días** o **Meses**.
-* **Tipo de Días:** Indica si son **Hábiles** (sin fines de semana ni festivos) o **Naturales**.
+* **Tipo de Días:** Indica si son **Hábiles** (sin fines de semana ni festivos) o **Naturales** (se cuentan todos; si el último es inhábil, el vencimiento pasa al siguiente día hábil).
 
 ### 3. Cálculo y Resultados
 
