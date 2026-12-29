@@ -34,13 +34,27 @@ calendario(lugar) = nacional ∪ ccaa/<comunidad> ∪ territorial/<provincia> �
 | `festivos/local/<municipio>.csv` | Festivos locales de las 431 cabeceras de partido judicial (y de los ~280 municipios vascos) | Boletines oficiales y portales de datos de cada comunidad; Open Data Euskadi, BOB y BOG. Cobertura por año en `festivos/COBERTURA.md` |
 | `festivos/ccaa/<comunidad>.csv` | Festivos autonómicos de las 19 comunidades y ciudades autónomas | Decretos/órdenes anuales de cada comunidad (boletín oficial) |
 | `festivos/insular/<isla>.csv` | Festivo insular de cada isla canaria | Decreto anual del Gobierno de Canarias |
-| `festivos/provincia/<provincia>.csv` | Calendario plano heredado por provincia (solo como respaldo; ya no lo usa ningún lugar) | calendarioslaborales.com |
 | `festivos/lugares.json` | Índice de lugares seleccionables: las **431 cabeceras de partido judicial** de España (incluidas las 52 capitales de provincia) y las capas de cada una | Censo Judicial del Ministerio de Justicia (planta Ley 38/1988, nomenclátor 30/12/2025) |
 | `festivos/fuentes/` | Documentos de origen: partidos judiciales y municipios del Censo Judicial, ICS de Open Data Euskadi, listas extraídas de los boletines | — |
 
 Cada CSV tiene columnas `Fecha,Festividad,Fuente`. El módulo `festivos.py` resuelve nombres (`festivos.buscar("Donostia")`)
 y compone el calendario (`festivos.fechas("getxo")`). Los CSV planos de la raíz (`bizkaia.csv`, `madrid.csv`…) se mantienen
 por compatibilidad y, en el caso de Euskadi, se regeneran desde las capas con `herramientas/generar_planos.py`.
+
+### Origen y estado de los datos
+
+Los festivos se toman de boletines oficiales (BOE, boletines autonómicos y provinciales) y de portales de datos abiertos.
+Ya no se descargan calendarios de webs privadas. Solo quedan, para **2025**, algunos festivos autonómicos derivados de los
+antiguos calendarios provinciales de calendarioslaborales.com; así consta en la columna `Fuente` de cada fila.
+
+| Año | Cabeceras con festivos locales | Observaciones |
+|---|---:|---|
+| 2025 | 249 de 431 | Varias comunidades sin festivos locales cargados |
+| 2026 | 429 de 431 | Faltan Cerdanyola del Vallès y Haro; Medina del Campo es provisional (fuente no oficial) |
+| 2027 | 427 de 431 | Faltan Berga, Vic, Toro y Torrelaguna |
+
+Datos a 17 de diciembre de 2026. El detalle por comunidad está en `festivos/COBERTURA.md` y los boletines utilizados en
+los informes de `festivos/fuentes/locales/`. Hay prevista una verificación final de 2027 para el 14 de enero de 2027.
 
 **¿Por qué por municipio?** En los plazos procesales son inhábiles los festivos de la localidad donde tiene su sede el órgano
 judicial (art. 182 LOPJ), de modo que el calendario correcto es el de la cabeza de partido judicial, no el de la provincia.
@@ -57,19 +71,17 @@ Imprime una línea `Vence: YYYY-MM-DD (día)` que los Atajos extraen con una exp
 pregunta la sede (por defecto Bilbao) y ejecuta este script desde el clon del repositorio en `/Users/umerez/Proyectos/calculadora_plazos/repo` (enlazado también en `/Users/umerez/Scripts/calculadora-plazos`);
 actualizar los festivos del atajo es hacer `git pull` en esa carpeta.
 
-### Actualización anual
+### Actualización de los datos
+
+Los festivos locales de 2027 se han ido incorporando en revisiones sucesivas (octubre, noviembre y diciembre de 2026),
+a medida que se publicaban los boletines. Cada revisión guarda los CSV extraídos en `festivos/fuentes/` y reconstruye
+las capas:
 
 ```bash
-python3 herramientas/actualizar_festivos.py --anio 2027 --comprobar   # ¿hay calendario oficial publicado?
-python3 herramientas/actualizar_festivos.py --anio 2027               # descarga las 49 provincias no vascas
-python3 herramientas/migrar_a_capas.py                                # reconstruye festivos/ (Euskadi desde fuentes oficiales)
-python3 herramientas/generar_planos.py --swift /Users/umerez/Scripts/plazos   # CSV planos vascos + CSV de los Atajos
-python3 herramientas/exportar_swift.py <carpeta del proyecto Xcode>          # festivos_swift.json para la app macOS/iOS
-python3 tests/test_plazos.py                                          # casos de referencia
+python3 herramientas/migrar_a_capas.py      # reconstruye festivos/ a partir de las fuentes
+python3 tests/test_plazos.py                # casos de referencia
+python3 herramientas/informe_cobertura.py   # regenera festivos/COBERTURA.md
 ```
-
-Las páginas de calendarioslaborales.com marcadas «Calendario No Oficial» se rechazan. Euskadi no se scrapea: sus capas se
-cargan desde el BOPV (comunes), BOB/BOG/BOTHA (locales) y Open Data Euskadi.
 
 ---
 
@@ -125,7 +137,7 @@ Este proyecto ha sido desarrollado por:
 
 
 **Asistencia técnica:**
-Para el desarrollo del código y la optimización de la interfaz en Python/Streamlit, se ha contado con la asistencia de los modelos de inteligencia artificial **ChatGPT** (OpenAI) y **Gemini** (Google).
+Para el desarrollo del código y la optimización de la interfaz en Python/Streamlit, se ha contado con la asistencia de los modelos de inteligencia artificial **ChatGPT** (OpenAI) y **Gemini** (Google) en la versión 1.0, y de **Claude** (Anthropic) en la versión 1.1.
 
 ---
 
@@ -149,4 +161,4 @@ Salvo indicación en contrario, esta obra está bajo una licencia
 
 Los datos de festivos procedentes de terceros conservan las condiciones de reutilización de sus fuentes.
 
-_Última actualización de los datos de festivos: 3 de octubre de 2026 (ver `festivos/COBERTURA.md`)._
+_Última actualización de los datos de festivos: 17 de diciembre de 2026 (ver `festivos/COBERTURA.md`)._
