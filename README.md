@@ -140,4 +140,13 @@ Esta aplicación se ofrece bajo la modalidad **"as is" (tal cual)**, con una fin
 
 ---
 
+## Licencia
+
+© 2025-2026 Esteban Umerez Argaia.
+
+Salvo indicación en contrario, esta obra está bajo una licencia
+[Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
+
+Los datos de festivos procedentes de terceros conservan las condiciones de reutilización de sus fuentes.
+
 _Última actualización de los datos de festivos: 3 de octubre de 2026 (ver `festivos/COBERTURA.md`)._
