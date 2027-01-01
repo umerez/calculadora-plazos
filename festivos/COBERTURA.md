@@ -1,6 +1,6 @@
 # Cobertura de festivos por cabecera de partido judicial
 
-Generado el 2026-12-17 con `herramientas/informe_cobertura.py`. 431 cabeceras. Para cada año se indica cuántas cabeceras tienen festivos LOCALES cargados; «provisional» = fuente no oficial (acuerdo municipal o prensa) pendiente de boletín.
+Generado el 2027-01-01 con `herramientas/informe_cobertura.py`. 431 cabeceras. Para cada año se indica cuántas cabeceras tienen festivos LOCALES cargados; «provisional» = fuente no oficial (acuerdo municipal o prensa) pendiente de boletín.
 
 | Comunidad | Cabeceras | Local 2025 | Local 2026 | Local 2027 | CCAA 2027 |
 |---|---:|---:|---:|---:|---:|
@@ -9,11 +9,11 @@ Generado el 2026-12-17 con `herramientas/informe_cobertura.py`. 431 cabeceras. P
 | Asturias | 18 | 0 | 18 | 18 | sí |
 | Canarias | 19 | 0 | 19 | 19 | sí |
 | Cantabria | 8 | 0 | 8 | 8 | sí |
-| Castilla y León | 41 | 41 | 41 | 40 | sí |
+| Castilla y León | 41 | 41 | 41 | 41 | sí |
 | Castilla-La Mancha | 31 | 31 | 31 | 31 | sí |
 | Cataluña | 49 | 48 | 48 | 47 | sí |
 | Ceuta | 1 | 0 | 1 | 1 | sí |
-| Comunidad de Madrid | 21 | 21 | 21 | 20 | sí |
+| Comunidad de Madrid | 21 | 21 | 21 | 21 | sí |
 | Comunitat Valenciana | 36 | 0 | 36 | 36 | sí |
 | Extremadura | 21 | 0 | 21 | 21 | sí |
 | Galicia | 45 | 0 | 45 | 45 | sí |
@@ -43,7 +43,6 @@ Las fuentes de cada comunidad están en `festivos/fuentes/locales/INFORME_*.md`.
 
 ## Castilla y León (41 cabeceras)
 - **2026 provisionales (fuente no oficial, 1):** Medina del Campo
-- **2027 sin festivos locales (1):** Toro
 
 ## Castilla-La Mancha (31 cabeceras)
 - Completa y oficial en los tres años.
@@ -57,7 +56,7 @@ Las fuentes de cada comunidad están en `festivos/fuentes/locales/INFORME_*.md`.
 - **2025 sin festivos locales (1):** Ceuta
 
 ## Comunidad de Madrid (21 cabeceras)
-- **2027 sin festivos locales (1):** Torrelaguna
+- Completa y oficial en los tres años.
 
 ## Comunitat Valenciana (36 cabeceras)
 - **2025 sin festivos locales (36):** Alcoy/Alcoi, Alicante/Alacant, Alzira, Benidorm, Carlet, Castelló de la Plana, Catarroja, Dénia, Elche/Elx, Elda, Gandia, Ibi, Lliria, Massamagrell, Mislata, Montcada/Moncada, Novelda, Nules, Ontinyent, Orihuela, Paterna, Picassent, Quart de Poblet, Requena, Sagunto/Sagunt, San Vicente del Raspeig, Segorbe, Sueca, Torrent, Torrevieja, València, Vila-Real, Villajoyosa, Villena, Vinaròs, Xàtiva

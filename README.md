@@ -51,9 +51,9 @@ antiguos calendarios provinciales de calendarioslaborales.com; así consta en la
 |---|---:|---|
 | 2025 | 249 de 431 | Varias comunidades sin festivos locales cargados |
 | 2026 | 429 de 431 | Faltan Cerdanyola del Vallès y Haro; Medina del Campo es provisional (fuente no oficial) |
-| 2027 | 427 de 431 | Faltan Berga, Vic, Toro y Torrelaguna |
+| 2027 | 429 de 431 | Faltan Berga y Vic («proposta no formulada» en la Ordre EMT/252/2026) |
 
-Datos a 17 de diciembre de 2026. El detalle por comunidad está en `festivos/COBERTURA.md` y los boletines utilizados en
+Datos a 1 de enero de 2027. El detalle por comunidad está en `festivos/COBERTURA.md` y los boletines utilizados en
 los informes de `festivos/fuentes/locales/`. Hay prevista una verificación final de 2027 para el 14 de enero de 2027.
 
 **¿Por qué por municipio?** En los plazos procesales son inhábiles los festivos de la localidad donde tiene su sede el órgano
@@ -161,4 +161,4 @@ Salvo indicación en contrario, esta obra está bajo una licencia
 
 Los datos de festivos procedentes de terceros conservan las condiciones de reutilización de sus fuentes.
 
-_Última actualización de los datos de festivos: 17 de diciembre de 2026 (ver `festivos/COBERTURA.md`)._
+_Última actualización de los datos de festivos: 1 de enero de 2027 (ver `festivos/COBERTURA.md`)._
